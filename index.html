@@ -56,7 +56,12 @@ footer{text-align:center;padding:20px;color:#aaa}
 <footer>👑 DESTINY CLUB<br>Virtual Coins • Fun • Entertainment</footer>
 
 <script>
-let coins=1000;
+let coins = Number(localStorage.getItem("destinyCoins")) || 1000;
+
+function update(){
+  localStorage.setItem("destinyCoins", coins);
+  document.getElementById("balance").innerText = coins;
+}
 let current='';
 const symbols=['🍒','🍋','🍇','⭐','💎','🔔'];
 
