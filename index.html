@@ -2,126 +2,147 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DESTINY CLUB</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#090b18;color:white;
- font-family:Arial,sans-serif;
-}
-header{
- padding:20px;background:#11152b;
- display:flex;justify-content:space-between;
- align-items:center;border-bottom:1px solid #b68b36;
-}
-.logo{color:#ffd46a;font-size:23px;font-weight:bold}
-.coins{background:#29233b;padding:10px 14px;
- border-radius:20px;color:#ffdb79}
-.hero{
- margin:18px;padding:25px 18px;
- background:linear-gradient(135deg,#30204e,#10182e);
- border:1px solid #aa813b;border-radius:18px;
- text-align:center;
-}
-.hero h1{color:#ffda7c;font-size:29px}
-.hero p{color:#d5d4e6}
-h2{margin:22px 18px;color:#ffdb80}
-.games{
- display:grid;grid-template-columns:repeat(2,1fr);
- gap:13px;padding:0 15px 25px;
-}
-.game{
- background:linear-gradient(145deg,#242947,#15182b);
- border:1px solid #49445b;border-radius:15px;
- padding:20px 8px;text-align:center;
-}
-.game .emoji{font-size:40px}
-.game h3{margin:12px 0 6px;color:#ffdb80}
-.game p{font-size:12px;color:#aaa}
-button{
- background:linear-gradient(90deg,#d59b37,#ffe18a);
- border:0;padding:11px 20px;
- border-radius:22px;font-weight:bold;
- cursor:pointer;
-}
-.game button{width:90%}
-footer{
- padding:20px;text-align:center;
- color:#aaa;background:#11152b;
-}
-.notice{text-align:center;color:#aaa;font-size:12px;padding:15px}
+body{margin:0;background:#090b18;color:white;font-family:Arial}
+header{padding:18px;background:#15172c;display:flex;justify-content:space-between;border-bottom:2px solid gold}
+.logo{color:gold;font-size:22px;font-weight:bold}
+.wallet{color:#ffdf83}
+.hero{text-align:center;padding:25px 12px;background:linear-gradient(135deg,#34204c,#111a35)}
+h1{color:gold}
+h2{color:#ffdb80}
+.games{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:14px}
+.game{background:#20243e;border:1px solid #78612d;border-radius:14px;padding:17px 8px;text-align:center}
+.emoji{font-size:42px}
+button{background:linear-gradient(90deg,#d49a32,#ffe18b);border:0;border-radius:20px;padding:11px 20px;font-weight:bold;cursor:pointer}
+#playbox{display:none;margin:15px;padding:20px;text-align:center;background:#20243e;border:1px solid gold;border-radius:16px}
+#result{font-size:23px;margin:20px}
+footer{text-align:center;padding:20px;color:#aaa}
 </style>
 </head>
 <body>
 
 <header>
- <div class="logo">👑 DESTINY CLUB</div>
- <div class="coins">🪙 <span id="coins">1000</span></div>
+<div class="logo">👑 DESTINY CLUB</div>
+<div class="wallet">🪙 <span id="balance">1000</span></div>
 </header>
 
 <section class="hero">
- <h1>WELCOME TO DESTINY CLUB</h1>
- <p>Your Gaming World Starts Here!</p>
- <button onclick="daily()">DAILY REWARD</button>
+<h1>WELCOME TO DESTINY CLUB</h1>
+<p>Your Gaming World Starts Here!</p>
+<h2>🪙 Virtual Wallet</h2>
 </section>
 
-<h2>🔥 POPULAR GAMES</h2>
+<h2 style="text-align:center">🎮 ALL GAMES</h2>
 
-<section class="games">
- <div class="game">
-  <div class="emoji">🎰</div>
-  <h3>Slot Fun</h3>
-  <p>Spin and enjoy</p>
-  <button onclick="play('Slot Fun')">PLAY</button>
- </div>
- <div class="game">
-  <div class="emoji">🃏</div>
-  <h3>Card Master</h3>
-  <p>Card game zone</p>
-  <button onclick="play('Card Master')">PLAY</button>
- </div>
- <div class="game">
-  <div class="emoji">🎡</div>
-  <h3>Lucky Wheel</h3>
-  <p>Try your luck</p>
-  <button onclick="play('Lucky Wheel')">PLAY</button>
- </div>
- <div class="game">
-  <div class="emoji">🎲</div>
-  <h3>Dice Fun</h3>
-  <p>Dice entertainment</p>
-  <button onclick="play('Dice Fun')">PLAY</button>
- </div>
- <div class="game">
-  <div class="emoji">🧩</div>
-  <h3>Puzzle World</h3>
-  <p>Brain challenge</p>
-  <button onclick="play('Puzzle World')">PLAY</button>
- </div>
- <div class="game">
-  <div class="emoji">🎯</div>
-  <h3>Target Pro</h3>
-  <p>Test your skills</p>
-  <button onclick="play('Target Pro')">PLAY</button>
- </div>
-</section>
-
-<div class="notice">
- All games use virtual coins. No real-money betting or withdrawals.
+<div class="games">
+<div class="game"><div class="emoji">🎰</div><h3>Slot Fun</h3><button onclick="openGame('slot')">PLAY</button></div>
+<div class="game"><div class="emoji">🎡</div><h3>Lucky Spin</h3><button onclick="openGame('spin')">PLAY</button></div>
+<div class="game"><div class="emoji">🎲</div><h3>Dice Game</h3><button onclick="openGame('dice')">PLAY</button></div>
+<div class="game"><div class="emoji">🧩</div><h3>Lucky Number</h3><button onclick="openGame('number')">PLAY</button></div>
+<div class="game"><div class="emoji">🎯</div><h3>Target Game</h3><button onclick="openGame('target')">PLAY</button></div>
+<div class="game"><div class="emoji">🃏</div><h3>Card Game</h3><button onclick="openGame('card')">PLAY</button></div>
 </div>
 
-<footer>
- 👑 DESTINY CLUB<br>
- Gaming • Fun • Entertainment
-</footer>
+<div id="playbox">
+<h2 id="gameTitle">GAME</h2>
+<div id="gameArea"></div>
+<div id="result">GOOD LUCK!</div>
+<button onclick="closeGame()">BACK TO HOME</button>
+</div>
+
+<footer>👑 DESTINY CLUB<br>Virtual Coins • Fun • Entertainment</footer>
 
 <script>
-function play(name){
- alert("Welcome to "+name+"!");
+let coins=1000;
+let current='';
+const symbols=['🍒','🍋','🍇','⭐','💎','🔔'];
+
+function update(){
+document.getElementById('balance').innerText=coins;
 }
-function daily(){
- alert("Daily reward feature coming soon!");
+
+function openGame(g){
+current=g;
+document.getElementById('playbox').style.display='block';
+document.getElementById('gameTitle').innerText=g.toUpperCase();
+document.getElementById('result').innerText='GOOD LUCK!';
+let area=document.getElementById('gameArea');
+
+if(g==='slot'){
+area.innerHTML='<div style="font-size:42px">🍒 | ⭐ | 🍋</div><button onclick="slot()">SPIN</button>';
+}
+if(g==='spin'){
+area.innerHTML='<div style="font-size:55px">🎡</div><button onclick="spin()">SPIN WHEEL</button>';
+}
+if(g==='dice'){
+area.innerHTML='<div style="font-size:55px">🎲</div><button onclick="dice()">ROLL DICE</button>';
+}
+if(g==='number'){
+area.innerHTML='<p>Guess a number from 1 to 5</p><input id="guess" type="number" min="1" max="5" style="width:80px;padding:10px"><br><br><button onclick="numberGame()">CHECK</button>';
+}
+if(g==='target'){
+area.innerHTML='<div style="font-size:55px">🎯</div><button onclick="target()">HIT TARGET</button>';
+}
+if(g==='card'){
+area.innerHTML='<div style="font-size:55px">🃏</div><button onclick="card()">DRAW CARD</button>';
+}
+document.getElementById('playbox').scrollIntoView({behavior:'smooth'});
+}
+
+function pay(){
+if(coins<10){document.getElementById('result').innerText='Not enough coins!';return false}
+coins-=10;update();return true;
+}
+function reward(n){
+coins+=n;update();
+document.getElementById('result').innerText='🎉 WON '+n+' COINS!';
+}
+function slot(){
+if(!pay())return;
+let a=symbols[Math.floor(Math.random()*6)];
+let b=symbols[Math.floor(Math.random()*6)];
+let c=symbols[Math.floor(Math.random()*6)];
+document.getElementById('gameArea').querySelector('div').innerText=a+' | '+b+' | '+c;
+if(a===b&&b===c)reward(100);
+else if(a===b||b===c||a===c)reward(20);
+else document.getElementById('result').innerText='TRY AGAIN!';
+}
+function spin(){
+if(!pay())return;
+reward([0,10,20,30,50,100][Math.floor(Math.random()*6)]);
+}
+function dice(){
+if(!pay())return;
+let n=1+Math.floor(Math.random()*6);
+document.getElementById('gameArea').querySelector('div').innerText='🎲 '+n;
+if(n>=4)reward(20);
+else document.getElementById('result').innerText='TRY AGAIN!';
+}
+function numberGame(){
+if(!pay())return;
+let g=Number(document.getElementById('guess').value);
+let n=1+Math.floor(Math.random()*5);
+if(g===n)reward(50);
+else document.getElementById('result').innerText='NUMBER WAS '+n+' - TRY AGAIN!';
+}
+function target(){
+if(!pay())return;
+if(Math.random()>.5)reward(30);
+else document.getElementById('result').innerText='MISSED! TRY AGAIN!';
+}
+function card(){
+if(!pay())return;
+let cards=['A','K','Q','J','10','9'];
+let c=cards[Math.floor(Math.random()*cards.length)];
+document.getElementById('gameArea').querySelector('div').innerText='🃏 '+c;
+if(c==='A'||c==='K')reward(30);
+else document.getElementById('result').innerText='GOOD TRY!';
+}
+function closeGame(){
+document.getElementById('playbox').style.display='none';
 }
 </script>
 </body>
