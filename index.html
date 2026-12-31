@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>DESTINY CLUB</title>
+<style>
+body {
+  background: #101020;
+  color: white;
+  text-align: center;
+  font-family: Arial;
+}
+h1 { color: gold; }
+.box {
+  background: #252545;
+  padding: 25px;
+  margin: 30px auto;
+  max-width: 350px;
+  border-radius: 15px;
+}
+button {
+  background: gold;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 8px;
+}
+</style>
+</head>
+<body>
+
+<h1>⭐ DESTINY CLUB ⭐</h1>
+<p>WELCOME TO DESTINY CLUB</p>
+
+<div class="box">
+<h2>🎮 GAME ZONE</h2>
+<p>Virtual Coins: <span id="coins">1000</span></p>
+
+<button onclick="spin()">LUCKY SPIN</button>
+<h2 id="result">GOOD LUCK!</h2>
+
+<button onclick="play()">PLAY GAME</button>
+</div>
+
+<script>
+let coins = 1000;
+
+function spin() {
+ if(coins >= 10) {
+   coins -= 10;
+   let reward = Math.floor(Math.random()*100)+1;
+   coins += reward;
+   document.getElementById("coins").innerText = coins;
+   document.getElementById("result").innerText =
+   "You won " + reward + " coins!";
+ } else {
+   document.getElementById("result").innerText =
+   "Not enough coins!";
+ }
+}
+
+function play() {
+ document.getElementById("result").innerText =
+ "Welcome to Destiny Club!";
+}
+</script>
+
+</body>
+</html>
