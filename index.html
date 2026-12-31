@@ -8,17 +8,18 @@
 *{box-sizing:border-box}
 body{margin:0;background:#090b18;color:white;font-family:Arial}
 header{padding:18px;background:#15172c;display:flex;justify-content:space-between;border-bottom:2px solid gold}
-.logo{color:gold;font-size:22px;font-weight:bold}
+.logo{color:gold;font-size:21px;font-weight:bold}
 .wallet{color:#ffdf83}
 .hero{text-align:center;padding:25px 12px;background:linear-gradient(135deg,#34204c,#111a35)}
-h1{color:gold}
-h2{color:#ffdb80}
+h1,h2{color:#ffdb80}
+button{background:linear-gradient(90deg,#d49a32,#ffe18b);border:0;border-radius:20px;padding:11px 20px;font-weight:bold;cursor:pointer;margin:5px}
+input{padding:12px;margin:7px;width:90%;max-width:300px;border-radius:8px;border:0}
+.panel{background:#20243e;margin:15px;padding:18px;border:1px solid #78612d;border-radius:15px;text-align:center}
 .games{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:14px}
 .game{background:#20243e;border:1px solid #78612d;border-radius:14px;padding:17px 8px;text-align:center}
-.emoji{font-size:42px}
-button{background:linear-gradient(90deg,#d49a32,#ffe18b);border:0;border-radius:20px;padding:11px 20px;font-weight:bold;cursor:pointer}
+.emoji{font-size:40px}
 #playbox{display:none;margin:15px;padding:20px;text-align:center;background:#20243e;border:1px solid gold;border-radius:16px}
-#result{font-size:23px;margin:20px}
+#result{font-size:22px;margin:20px}
 footer{text-align:center;padding:20px;color:#aaa}
 </style>
 </head>
@@ -32,8 +33,25 @@ footer{text-align:center;padding:20px;color:#aaa}
 <section class="hero">
 <h1>WELCOME TO DESTINY CLUB</h1>
 <p>Your Gaming World Starts Here!</p>
-<h2>🪙 Virtual Wallet</h2>
 </section>
+
+<div class="panel" id="authBox">
+<h2>👑 LOGIN / SIGN UP</h2>
+<input id="username" placeholder="Enter Username">
+<br>
+<input id="password" type="password" placeholder="Enter Password">
+<br>
+<button onclick="registerUser()">SIGN UP</button>
+<button onclick="loginUser()">LOGIN</button>
+<p id="authMessage">Create your demo account</p>
+</div>
+
+<div class="panel" id="profile" style="display:none">
+<h2>👤 MY PROFILE</h2>
+<p>Welcome, <b id="playerName"></b></p>
+<p>🪙 Coins: <span id="profileCoins">1000</span></p>
+<button onclick="logout()">LOG OUT</button>
+</div>
 
 <h2 style="text-align:center">🎮 ALL GAMES</h2>
 
@@ -56,53 +74,88 @@ footer{text-align:center;padding:20px;color:#aaa}
 <footer>👑 DESTINY CLUB<br>Virtual Coins • Fun • Entertainment</footer>
 
 <script>
-let coins = Number(localStorage.getItem("destinyCoins")) || 1000;
-
-function update(){
-  localStorage.setItem("destinyCoins", coins);
-  document.getElementById("balance").innerText = coins;
-}
-let current='';
+let currentUser=localStorage.getItem('activeUser');
+let coins=1000;
 const symbols=['🍒','🍋','🍇','⭐','💎','🔔'];
+
+function loadUser(){
+if(currentUser){
+let data=JSON.parse(localStorage.getItem('user_'+currentUser)||'null');
+if(data){
+coins=data.coins;
+document.getElementById('authBox').style.display='none';
+document.getElementById('profile').style.display='block';
+document.getElementById('playerName').innerText=currentUser;
+}
+}
+update();
+}
+
+function save(){
+if(currentUser){
+let data=JSON.parse(localStorage.getItem('user_'+currentUser));
+data.coins=coins;
+localStorage.setItem('user_'+currentUser,JSON.stringify(data));
+}
+update();
+}
 
 function update(){
 document.getElementById('balance').innerText=coins;
+document.getElementById('profileCoins').innerText=coins;
+}
+
+function registerUser(){
+let u=document.getElementById('username').value.trim();
+let p=document.getElementById('password').value;
+if(!u||!p){authMessage.innerText='Enter username and password';return;}
+if(localStorage.getItem('user_'+u)){authMessage.innerText='Username already exists';return;}
+localStorage.setItem('user_'+u,JSON.stringify({password:p,coins:1000}));
+authMessage.innerText='Account created! Now Login.';
+}
+
+function loginUser(){
+let u=document.getElementById('username').value.trim();
+let p=document.getElementById('password').value;
+let data=JSON.parse(localStorage.getItem('user_'+u)||'null');
+if(data&&data.password===p){
+currentUser=u;
+localStorage.setItem('activeUser',u);
+coins=data.coins;
+loadUser();
+}else{authMessage.innerText='Incorrect username or password';}
+}
+
+function logout(){
+localStorage.removeItem('activeUser');
+currentUser=null;
+coins=1000;
+document.getElementById('profile').style.display='none';
+document.getElementById('authBox').style.display='block';
+update();
 }
 
 function openGame(g){
-current=g;
+if(!currentUser){alert('Please login first!');return;}
 document.getElementById('playbox').style.display='block';
 document.getElementById('gameTitle').innerText=g.toUpperCase();
 document.getElementById('result').innerText='GOOD LUCK!';
-let area=document.getElementById('gameArea');
-
-if(g==='slot'){
-area.innerHTML='<div style="font-size:42px">🍒 | ⭐ | 🍋</div><button onclick="slot()">SPIN</button>';
-}
-if(g==='spin'){
-area.innerHTML='<div style="font-size:55px">🎡</div><button onclick="spin()">SPIN WHEEL</button>';
-}
-if(g==='dice'){
-area.innerHTML='<div style="font-size:55px">🎲</div><button onclick="dice()">ROLL DICE</button>';
-}
-if(g==='number'){
-area.innerHTML='<p>Guess a number from 1 to 5</p><input id="guess" type="number" min="1" max="5" style="width:80px;padding:10px"><br><br><button onclick="numberGame()">CHECK</button>';
-}
-if(g==='target'){
-area.innerHTML='<div style="font-size:55px">🎯</div><button onclick="target()">HIT TARGET</button>';
-}
-if(g==='card'){
-area.innerHTML='<div style="font-size:55px">🃏</div><button onclick="card()">DRAW CARD</button>';
-}
+let a=document.getElementById('gameArea');
+if(g==='slot')a.innerHTML='<div style="font-size:42px">🍒 | ⭐ | 🍋</div><button onclick="slot()">SPIN</button>';
+if(g==='spin')a.innerHTML='<div style="font-size:55px">🎡</div><button onclick="spin()">SPIN WHEEL</button>';
+if(g==='dice')a.innerHTML='<div style="font-size:55px">🎲</div><button onclick="dice()">ROLL DICE</button>';
+if(g==='number')a.innerHTML='<p>Guess number 1 to 5</p><input id="guess" type="number" min="1" max="5"><br><button onclick="numberGame()">CHECK</button>';
+if(g==='target')a.innerHTML='<div style="font-size:55px">🎯</div><button onclick="target()">HIT TARGET</button>';
+if(g==='card')a.innerHTML='<div style="font-size:55px">🃏</div><button onclick="card()">DRAW CARD</button>';
 document.getElementById('playbox').scrollIntoView({behavior:'smooth'});
 }
 
 function pay(){
-if(coins<10){document.getElementById('result').innerText='Not enough coins!';return false}
-coins-=10;update();return true;
+if(coins<10){result.innerText='Not enough coins!';return false;}
+coins-=10;save();return true;
 }
 function reward(n){
-coins+=n;update();
+coins+=n;save();
 document.getElementById('result').innerText='🎉 WON '+n+' COINS!';
 }
 function slot(){
@@ -110,10 +163,10 @@ if(!pay())return;
 let a=symbols[Math.floor(Math.random()*6)];
 let b=symbols[Math.floor(Math.random()*6)];
 let c=symbols[Math.floor(Math.random()*6)];
-document.getElementById('gameArea').querySelector('div').innerText=a+' | '+b+' | '+c;
+gameArea.querySelector('div').innerText=a+' | '+b+' | '+c;
 if(a===b&&b===c)reward(100);
 else if(a===b||b===c||a===c)reward(20);
-else document.getElementById('result').innerText='TRY AGAIN!';
+else result.innerText='TRY AGAIN!';
 }
 function spin(){
 if(!pay())return;
@@ -122,33 +175,33 @@ reward([0,10,20,30,50,100][Math.floor(Math.random()*6)]);
 function dice(){
 if(!pay())return;
 let n=1+Math.floor(Math.random()*6);
-document.getElementById('gameArea').querySelector('div').innerText='🎲 '+n;
+gameArea.querySelector('div').innerText='🎲 '+n;
 if(n>=4)reward(20);
-else document.getElementById('result').innerText='TRY AGAIN!';
+else result.innerText='TRY AGAIN!';
 }
 function numberGame(){
 if(!pay())return;
 let g=Number(document.getElementById('guess').value);
 let n=1+Math.floor(Math.random()*5);
 if(g===n)reward(50);
-else document.getElementById('result').innerText='NUMBER WAS '+n+' - TRY AGAIN!';
+else result.innerText='NUMBER WAS '+n+' - TRY AGAIN!';
 }
 function target(){
 if(!pay())return;
 if(Math.random()>.5)reward(30);
-else document.getElementById('result').innerText='MISSED! TRY AGAIN!';
+else result.innerText='MISSED! TRY AGAIN!';
 }
 function card(){
 if(!pay())return;
-let cards=['A','K','Q','J','10','9'];
-let c=cards[Math.floor(Math.random()*cards.length)];
-document.getElementById('gameArea').querySelector('div').innerText='🃏 '+c;
+let c=['A','K','Q','J','10','9'][Math.floor(Math.random()*6)];
+gameArea.querySelector('div').innerText='🃏 '+c;
 if(c==='A'||c==='K')reward(30);
-else document.getElementById('result').innerText='GOOD TRY!';
+else result.innerText='GOOD TRY!';
 }
 function closeGame(){
 document.getElementById('playbox').style.display='none';
 }
+loadUser();
 </script>
 </body>
 </html>
