@@ -1,266 +1,175 @@
  <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DESTINY CLUB</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090d1b;color:white;font-family:Arial;text-align:center}
-header{background:#151d35;padding:22px;color:#ffd700}
-h1{margin:0;font-size:30px}
-.container{max-width:650px;margin:auto;padding:15px}
-.card{background:#18223c;border:1px solid #344566;border-radius:14px;padding:18px;margin:15px 0}
-input{padding:12px;margin:6px;border-radius:7px;border:0;width:85%;max-width:280px}
-button{background:#e8b923;color:#151515;border:0;border-radius:8px;padding:12px 17px;margin:6px;font-weight:bold;cursor:pointer}
-button:hover{background:#ffdc55}
-.gamebtn{width:42%;min-width:130px;padding:18px 5px}
-#profile{display:none}
-#gameArea{display:none}
-#message{color:#ffd700;min-height:25px}
-.small{color:#b9c5dd;font-size:13px}
+body{margin:0;background:#080b14;color:#fff;font-family:Arial,sans-serif}
+header{padding:20px 5%;background:#111827;border-bottom:1px solid #b58b30;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:900;color:#f7cc55;letter-spacing:2px}
+.wallet{background:#282033;border:1px solid #d6aa43;border-radius:30px;padding:12px 18px;color:#ffdc76}
+main{max-width:1100px;margin:auto;padding:22px}
+.hero{background:linear-gradient(120deg,#35220d,#15192b 70%);border:1px solid #8b692d;border-radius:18px;padding:28px;margin-bottom:25px}
+.hero h1{color:#ffda75;font-size:30px;margin:0 0 10px}
+h2{color:#f5ce69}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px}
+.card{background:linear-gradient(145deg,#202a3d,#101522);border:1px solid #38445a;border-radius:16px;padding:22px;text-align:center;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:#e5b94e}
+.emoji{font-size:55px;margin:10px}
+button{background:linear-gradient(120deg,#f9dc83,#c18b24);color:#201707;border:0;border-radius:9px;padding:12px 20px;font-weight:bold;cursor:pointer;margin:6px}
+button:active{transform:scale(.97)}
+input{padding:12px;border-radius:8px;border:1px solid #a88b4b;background:#101522;color:white;margin:8px;width:90%;max-width:240px}
+#auth,#gameScreen{display:none}
+#lobby{display:none}
+#result{color:#ffda75;font-size:18px;min-height:30px}
+.reels{font-size:42px;letter-spacing:7px;background:#080b14;padding:20px;border-radius:12px;margin:18px}
+.wheel{font-size:90px;display:inline-block;transition:transform 2s}
+.small{color:#aeb9cb;font-size:12px;text-align:center;margin:28px 0}
 </style>
 </head>
 <body>
 <header>
-<h1>👑 DESTINY CLUB 👑</h1>
-<p>Play • Enjoy • Win Virtual Coins</p>
+<div class="logo">👑 DESTINY CLUB</div>
+<div class="wallet">🪙 <span id="balance">1000</span> COINS</div>
 </header>
 
-<div class="container">
+<main>
+<section class="hero">
+<h1>WELCOME TO DESTINY CLUB</h1>
+<p>Play your favourite games. Enjoy every moment!</p>
+<p style="color:#ffdc76">⭐ Six Games • Virtual Coins • Fun Zone</p>
+</section>
 
-<div class="card" id="auth">
-<h2>Login / Signup</h2>
-<input id="username" placeholder="Enter Username">
+<section id="auth" class="card">
+<h2>Member Login</h2>
+<input id="user" placeholder="Username">
+<input id="pass" type="password" placeholder="Password">
 <br>
-<input id="password" type="password" placeholder="Enter Password">
-<br>
-<button onclick="signup()">Signup</button>
-<button onclick="login()">Login</button>
-<p id="authMessage"></p>
-</div>
+<button onclick="signup()">CREATE ACCOUNT</button>
+<button onclick="login()">LOGIN</button>
+<p id="authMsg"></p>
+</section>
 
-<div class="card" id="profile">
-<h2>Welcome, <span id="playerName"></span>!</h2>
-<h3>🪙 Coins: <span id="coinBalance">1000</span></h3>
-<button onclick="logout()">Logout</button>
+<section id="lobby">
+<h2>🎮 GAME LOBBY</h2>
+<p>Welcome, <span id="welcome"></span>!</p>
+<div class="games">
+<div class="card"><div class="emoji">🎰</div><h2>Slot Fun</h2><p>Match the symbols!</p><button onclick="openGame('slot')">PLAY NOW</button></div>
+<div class="card"><div class="emoji">🎡</div><h2>Lucky Spin</h2><p>Spin the lucky wheel!</p><button onclick="openGame('spin')">PLAY NOW</button></div>
+<div class="card"><div class="emoji">🎲</div><h2>Dice Challenge</h2><p>Guess the dice number.</p><button onclick="openGame('dice')">PLAY NOW</button></div>
+<div class="card"><div class="emoji">🔢</div><h2>Lucky Number</h2><p>Find the secret number.</p><button onclick="openGame('number')">PLAY NOW</button></div>
+<div class="card"><div class="emoji">🎯</div><h2>Target Hit</h2><p>Hit the right target.</p><button onclick="openGame('target')">PLAY NOW</button></div>
+<div class="card"><div class="emoji">🃏</div><h2>Card Match</h2><p>Pick a lucky card.</p><button onclick="openGame('card')">PLAY NOW</button></div>
 </div>
+<button onclick="logout()">LOG OUT</button>
+</section>
 
-<div class="card" id="games" style="display:none">
-<h2>🎮 Select Your Game</h2>
-<button class="gamebtn" onclick="openGame('slot')">🎰 Slot Fun</button>
-<button class="gamebtn" onclick="openGame('spin')">🎡 Lucky Spin</button>
-<button class="gamebtn" onclick="openGame('dice')">🎲 Dice Game</button>
-<button class="gamebtn" onclick="openGame('number')">🔢 Lucky Number</button>
-<button class="gamebtn" onclick="openGame('target')">🎯 Target Game</button>
-<button class="gamebtn" onclick="openGame('card')">🃏 Card Game</button>
-</div>
-
-<div class="card" id="gameArea">
-<h2 id="gameTitle">Game</h2>
+<section id="gameScreen" class="card">
+<h2 id="gameTitle">GAME</h2>
 <div id="gameContent"></div>
 <p id="result"></p>
-<button onclick="showGames()">⬅ Back to Games</button>
-</div>
+<button onclick="back()">⬅ BACK TO LOBBY</button>
+</section>
 
-<p class="small">Demo game: Coins are virtual only. They have no cash value and cannot be withdrawn.</p>
-</div>
+<p class="small">DESTINY CLUB DEMO • All coins are virtual, have no cash value and cannot be withdrawn.</p>
+</main>
 
 <script>
-let currentUser = localStorage.getItem("destinyActiveUser");
-let coins = 1000;
-
-function getUsers(){
- return JSON.parse(localStorage.getItem("destinyUsers") || "{}");
+let active=localStorage.getItem("dc_user");
+let coins=1000;
+const $=id=>document.getElementById(id);
+function users(){return JSON.parse(localStorage.getItem("dc_users")||"{}")}
+function saveUsers(u){localStorage.setItem("dc_users",JSON.stringify(u))}
+function update(){
+ $("balance").textContent=coins;
+ let u=users();
+ if(active&&u[active]){u[active].coins=coins;saveUsers(u)}
 }
-
-function saveUsers(users){
- localStorage.setItem("destinyUsers",JSON.stringify(users));
-}
-
-function saveCoins(){
- let users=getUsers();
- if(currentUser && users[currentUser]){
-  users[currentUser].coins=coins;
-  saveUsers(users);
- }
- updateBalance();
-}
-
-function updateBalance(){
- document.getElementById("coinBalance").innerText=coins;
-}
-
 function signup(){
- let name=document.getElementById("username").value.trim();
- let pass=document.getElementById("password").value;
- let users=getUsers();
-
- if(!name || !pass){
-  document.getElementById("authMessage").innerText="Username aur password bharo.";
-  return;
- }
- if(users[name]){
-  document.getElementById("authMessage").innerText="Username already registered. Login karo.";
-  return;
- }
- users[name]={password:pass,coins:1000};
- saveUsers(users);
- document.getElementById("authMessage").innerText="Signup successful! Ab Login karo.";
+ let n=$("user").value.trim(),p=$("pass").value,u=users();
+ if(!n||!p){$("authMsg").textContent="Enter username and password";return}
+ if(u[n]){$("authMsg").textContent="Username already exists";return}
+ u[n]={password:p,coins:1000};saveUsers(u);
+ $("authMsg").textContent="Account created. Now login!";
 }
-
 function login(){
- let name=document.getElementById("username").value.trim();
- let pass=document.getElementById("password").value;
- let users=getUsers();
-
- if(!users[name] || users[name].password!==pass){
-  document.getElementById("authMessage").innerText="Wrong username or password.";
-  return;
- }
-
- currentUser=name;
- coins=users[name].coins ?? 1000;
- localStorage.setItem("destinyActiveUser",name);
- showProfile();
+ let n=$("user").value.trim(),p=$("pass").value,u=users();
+ if(!u[n]||u[n].password!==p){$("authMsg").textContent="Incorrect login details";return}
+ active=n;coins=u[n].coins??1000;localStorage.setItem("dc_user",n);showLobby();
 }
-
-function showProfile(){
- document.getElementById("auth").style.display="none";
- document.getElementById("profile").style.display="block";
- document.getElementById("games").style.display="block";
- document.getElementById("playerName").innerText=currentUser;
- updateBalance();
+function showLobby(){
+ $("auth").style.display="none";$("gameScreen").style.display="none";
+ $("lobby").style.display="block";$("welcome").textContent=active;update();
 }
-
 function logout(){
- currentUser=null;
- localStorage.removeItem("destinyActiveUser");
- document.getElementById("auth").style.display="block";
- document.getElementById("profile").style.display="none";
- document.getElementById("games").style.display="none";
- document.getElementById("gameArea").style.display="none";
+ active=null;localStorage.removeItem("dc_user");
+ $("lobby").style.display="none";$("gameScreen").style.display="none";$("auth").style.display="block";
 }
-
-function showGames(){
- document.getElementById("gameArea").style.display="none";
- document.getElementById("games").style.display="block";
+function back(){$("gameScreen").style.display="none";$("lobby").style.display="block"}
+function openGame(g){
+ $("lobby").style.display="none";$("gameScreen").style.display="block";
+ $("result").textContent="";
+ let names={slot:"🎰 SLOT FUN",spin:"🎡 LUCKY SPIN",dice:"🎲 DICE CHALLENGE",number:"🔢 LUCKY NUMBER",target:"🎯 TARGET HIT",card:"🃏 CARD MATCH"};
+ $("gameTitle").textContent=names[g];
+ let html="";
+ if(g==="slot")html='<div class="reels" id="reels">🍒 ⭐ 🍋</div><button onclick="slot()">SPIN</button>';
+ if(g==="spin")html='<div class="wheel" id="wheel">🎡</div><br><button onclick="spin()">SPIN WHEEL</button>';
+ if(g==="dice")html='<p>Choose a number from 1 to 6</p><input id="guess" type="number" min="1" max="6"><br><button onclick="dice()">ROLL DICE</button>';
+ if(g==="number")html='<p>Choose a number from 1 to 5</p><input id="guess" type="number" min="1" max="5"><br><button onclick="numberGame()">TRY LUCK</button>';
+ if(g==="target")html='<p>Choose target 1, 2 or 3</p><input id="guess" type="number" min="1" max="3"><br><button onclick="target()">HIT TARGET</button>';
+ if(g==="card")html='<p>Pick one of three mystery cards</p><button onclick="card(0)">🂠 CARD 1</button><button onclick="card(1)">🂠 CARD 2</button><button onclick="card(2)">🂠 CARD 3</button>';
+ $("gameContent").innerHTML=html;
 }
-
-function openGame(game){
- document.getElementById("games").style.display="none";
- document.getElementById("gameArea").style.display="block";
- document.getElementById("result").innerText="";
- let title=document.getElementById("gameTitle");
- let content=document.getElementById("gameContent");
-
- if(game==="slot"){
-  title.innerText="🎰 Slot Fun";
-  content.innerHTML='<p>Spin karke virtual coins jeeto!</p><button onclick="playSlot()">SPIN</button>';
- }
- if(game==="spin"){
-  title.innerText="🎡 Lucky Spin";
-  content.innerHTML='<p>Spin karo aur reward dekho!</p><button onclick="playSpin()">SPIN NOW</button>';
- }
- if(game==="dice"){
-  title.innerText="🎲 Dice Game";
-  content.innerHTML='<p>1 se 6 tak number choose karo:</p><input id="diceGuess" type="number" min="1" max="6" placeholder="1 to 6"><br><button onclick="playDice()">ROLL DICE</button>';
- }
- if(game==="number"){
-  title.innerText="🔢 Lucky Number";
-  content.innerHTML='<p>1 se 5 tak number choose karo:</p><input id="numberGuess" type="number" min="1" max="5" placeholder="1 to 5"><br><button onclick="playNumber()">PLAY</button>';
- }
- if(game==="target"){
-  title.innerText="🎯 Target Game";
-  content.innerHTML='<p>Target 1, 2 ya 3 choose karo:</p><input id="targetGuess" type="number" min="1" max="3" placeholder="1 to 3"><br><button onclick="playTarget()">HIT TARGET</button>';
- }
- if(game==="card"){
-  title.innerText="🃏 Card Game";
-  content.innerHTML='<p>Card uthao. Red card par 20 virtual coins milenge.</p><button onclick="playCard()">PICK A CARD</button>';
- }
+function charge(){
+ if(coins<10){$("result").textContent="Not enough coins!";return false}
+ coins-=10;update();return true;
 }
-
-function startGame(){
- if(coins<10){
-  document.getElementById("result").innerText="Not enough coins!";
-  return false;
- }
- coins-=10;
- saveCoins();
- return true;
+function prize(n,msg){
+ coins+=n;update();
+ $("result").textContent=msg+" | Won "+n+" coins | Balance "+coins;
 }
-
-function reward(amount,message){
- coins+=amount;
- saveCoins();
- document.getElementById("result").innerText=message+" | Won: "+amount+" coins | Balance: "+coins;
+function slot(){
+ if(!charge())return;
+ let symbols=["🍒","⭐","🍋","💎","7️⃣"];
+ let a=Array.from({length:3},()=>symbols[Math.floor(Math.random()*symbols.length)]);
+ $("reels").textContent=a.join(" ");
+ let win=a.every(x=>x===a[0])?50:(a[0]===a[1]||a[1]===a[2]?20:0);
+ prize(win,win?"🎉 Great match!":"Try again!");
 }
-
-function playSlot(){
- if(!startGame())return;
- let rewards=[0,10,20,50];
- let win=rewards[Math.floor(Math.random()*rewards.length)];
- reward(win,win>0?"🎉 You won!":"Try again!");
+function spin(){
+ if(!charge())return;
+ let w=$("wheel");w.style.transform="rotate(1080deg)";
+ setTimeout(()=>{w.style.transform="rotate(0deg)";let n=[0,10,20,30,50][Math.floor(Math.random()*5)];prize(n,n?"🎉 Lucky spin!":"No prize this time.");},2000);
 }
-
-function playSpin(){
- if(!startGame())return;
- let rewards=[0,10,20,30,50];
- let win=rewards[Math.floor(Math.random()*rewards.length)];
- reward(win,win>0?"🎉 Lucky Spin Win!":"Better luck next time!");
+function valid(max){
+ let v=Number($("guess").value);
+ if(!Number.isInteger(v)||v<1||v>max){$("result").textContent="Enter a number from 1 to "+max;return null}
+ return v;
 }
-
-function playDice(){
- let guess=Number(document.getElementById("diceGuess").value);
- if(!Number.isInteger(guess)||guess<1||guess>6){
-  document.getElementById("result").innerText="1 se 6 ke beech number likho.";
-  return;
- }
- if(!startGame())return;
- let dice=Math.floor(Math.random()*6)+1;
- reward(dice===guess?50:0,"Dice: "+dice+(dice===guess?" — Correct!":" — Try again!"));
+function dice(){
+ let v=valid(6);if(v===null||!charge())return;
+ let n=1+Math.floor(Math.random()*6);prize(v===n?50:0,"Dice rolled "+n+(v===n?" Correct!":" Try again."));
 }
-
-function playNumber(){
- let guess=Number(document.getElementById("numberGuess").value);
- if(!Number.isInteger(guess)||guess<1||guess>5){
-  document.getElementById("result").innerText="1 se 5 ke beech number likho.";
-  return;
- }
- if(!startGame())return;
- let number=Math.floor(Math.random()*5)+1;
- reward(number===guess?40:0,"Lucky number: "+number+(number===guess?" — You won!":" — Try again!"));
+function numberGame(){
+ let v=valid(5);if(v===null||!charge())return;
+ let n=1+Math.floor(Math.random()*5);prize(v===n?40:0,"Lucky number "+n+(v===n?" Correct!":" Try again."));
 }
-
-function playTarget(){
- let guess=Number(document.getElementById("targetGuess").value);
- if(!Number.isInteger(guess)||guess<1||guess>3){
-  document.getElementById("result").innerText="1, 2 ya 3 choose karo.";
-  return;
- }
- if(!startGame())return;
- let target=Math.floor(Math.random()*3)+1;
- reward(target===guess?30:0,"Target: "+target+(target===guess?" — Hit!":" — Miss!"));
+function target(){
+ let v=valid(3);if(v===null||!charge())return;
+ let n=1+Math.floor(Math.random()*3);prize(v===n?30:0,"Target "+n+(v===n?" Hit!":" Miss!"));
 }
-
-function playCard(){
- if(!startGame())return;
- let red=Math.random()<0.5;
- reward(red?20:0,red?"🟥 Red Card!":"⬛ Black Card!");
+function card(i){
+ if(!charge())return;
+ let win=Math.floor(Math.random()*3)===i;
+ prize(win?20:0,win?"🟥 Red card! You win!":"⬛ Black card. Try again!");
 }
-
-function loadUser(){
- let users=getUsers();
- if(currentUser && users[currentUser]){
-  coins=users[currentUser].coins ?? 1000;
-  showProfile();
- }else{
-  currentUser=null;
-  localStorage.removeItem("destinyActiveUser");
- }
-}
-
-loadUser();
+(function init(){
+ let u=users();
+ if(active&&u[active]){coins=u[active].coins??1000;showLobby()}
+ else{active=null;$("auth").style.display="block"}
+})();
 </script>
 </body>
 </html>
