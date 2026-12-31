@@ -1,70 +1,128 @@
-<!DOCTYPE html>
-<html>
+ <!DOCTYPE html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DESTINY CLUB</title>
 <style>
-body {
-  background: #101020;
-  color: white;
-  text-align: center;
-  font-family: Arial;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090b18;color:white;
+ font-family:Arial,sans-serif;
 }
-h1 { color: gold; }
-.box {
-  background: #252545;
-  padding: 25px;
-  margin: 30px auto;
-  max-width: 350px;
-  border-radius: 15px;
+header{
+ padding:20px;background:#11152b;
+ display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #b68b36;
 }
-button {
-  background: gold;
-  padding: 12px 25px;
-  border: none;
-  border-radius: 8px;
-  font-weight: bold;
-  cursor: pointer;
-  margin: 8px;
+.logo{color:#ffd46a;font-size:23px;font-weight:bold}
+.coins{background:#29233b;padding:10px 14px;
+ border-radius:20px;color:#ffdb79}
+.hero{
+ margin:18px;padding:25px 18px;
+ background:linear-gradient(135deg,#30204e,#10182e);
+ border:1px solid #aa813b;border-radius:18px;
+ text-align:center;
 }
+.hero h1{color:#ffda7c;font-size:29px}
+.hero p{color:#d5d4e6}
+h2{margin:22px 18px;color:#ffdb80}
+.games{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:13px;padding:0 15px 25px;
+}
+.game{
+ background:linear-gradient(145deg,#242947,#15182b);
+ border:1px solid #49445b;border-radius:15px;
+ padding:20px 8px;text-align:center;
+}
+.game .emoji{font-size:40px}
+.game h3{margin:12px 0 6px;color:#ffdb80}
+.game p{font-size:12px;color:#aaa}
+button{
+ background:linear-gradient(90deg,#d59b37,#ffe18a);
+ border:0;padding:11px 20px;
+ border-radius:22px;font-weight:bold;
+ cursor:pointer;
+}
+.game button{width:90%}
+footer{
+ padding:20px;text-align:center;
+ color:#aaa;background:#11152b;
+}
+.notice{text-align:center;color:#aaa;font-size:12px;padding:15px}
 </style>
 </head>
 <body>
 
-<h1>⭐ DESTINY CLUB ⭐</h1>
-<p>WELCOME TO DESTINY CLUB</p>
+<header>
+ <div class="logo">👑 DESTINY CLUB</div>
+ <div class="coins">🪙 <span id="coins">1000</span></div>
+</header>
 
-<div class="box">
-<h2>🎮 GAME ZONE</h2>
-<p>Virtual Coins: <span id="coins">1000</span></p>
+<section class="hero">
+ <h1>WELCOME TO DESTINY CLUB</h1>
+ <p>Your Gaming World Starts Here!</p>
+ <button onclick="daily()">DAILY REWARD</button>
+</section>
 
-<button onclick="spin()">LUCKY SPIN</button>
-<h2 id="result">GOOD LUCK!</h2>
+<h2>🔥 POPULAR GAMES</h2>
 
-<button onclick="play()">PLAY GAME</button>
+<section class="games">
+ <div class="game">
+  <div class="emoji">🎰</div>
+  <h3>Slot Fun</h3>
+  <p>Spin and enjoy</p>
+  <button onclick="play('Slot Fun')">PLAY</button>
+ </div>
+ <div class="game">
+  <div class="emoji">🃏</div>
+  <h3>Card Master</h3>
+  <p>Card game zone</p>
+  <button onclick="play('Card Master')">PLAY</button>
+ </div>
+ <div class="game">
+  <div class="emoji">🎡</div>
+  <h3>Lucky Wheel</h3>
+  <p>Try your luck</p>
+  <button onclick="play('Lucky Wheel')">PLAY</button>
+ </div>
+ <div class="game">
+  <div class="emoji">🎲</div>
+  <h3>Dice Fun</h3>
+  <p>Dice entertainment</p>
+  <button onclick="play('Dice Fun')">PLAY</button>
+ </div>
+ <div class="game">
+  <div class="emoji">🧩</div>
+  <h3>Puzzle World</h3>
+  <p>Brain challenge</p>
+  <button onclick="play('Puzzle World')">PLAY</button>
+ </div>
+ <div class="game">
+  <div class="emoji">🎯</div>
+  <h3>Target Pro</h3>
+  <p>Test your skills</p>
+  <button onclick="play('Target Pro')">PLAY</button>
+ </div>
+</section>
+
+<div class="notice">
+ All games use virtual coins. No real-money betting or withdrawals.
 </div>
 
+<footer>
+ 👑 DESTINY CLUB<br>
+ Gaming • Fun • Entertainment
+</footer>
+
 <script>
-let coins = 1000;
-
-function spin() {
- if(coins >= 10) {
-   coins -= 10;
-   let reward = Math.floor(Math.random()*100)+1;
-   coins += reward;
-   document.getElementById("coins").innerText = coins;
-   document.getElementById("result").innerText =
-   "You won " + reward + " coins!";
- } else {
-   document.getElementById("result").innerText =
-   "Not enough coins!";
- }
+function play(name){
+ alert("Welcome to "+name+"!");
 }
-
-function play() {
- document.getElementById("result").innerText =
- "Welcome to Destiny Club!";
+function daily(){
+ alert("Daily reward feature coming soon!");
 }
 </script>
-
 </body>
 </html>
