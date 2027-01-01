@@ -2,174 +2,165 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DESTINY CLUB</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Destiny Club - Lucky Spin</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080b14;color:#fff;font-family:Arial,sans-serif}
-header{padding:20px 5%;background:#111827;border-bottom:1px solid #b58b30;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.logo{font-size:25px;font-weight:900;color:#f7cc55;letter-spacing:2px}
-.wallet{background:#282033;border:1px solid #d6aa43;border-radius:30px;padding:12px 18px;color:#ffdc76}
-main{max-width:1100px;margin:auto;padding:22px}
-.hero{background:linear-gradient(120deg,#35220d,#15192b 70%);border:1px solid #8b692d;border-radius:18px;padding:28px;margin-bottom:25px}
-.hero h1{color:#ffda75;font-size:30px;margin:0 0 10px}
-h2{color:#f5ce69}
-.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px}
-.card{background:linear-gradient(145deg,#202a3d,#101522);border:1px solid #38445a;border-radius:16px;padding:22px;text-align:center;transition:.2s}
-.card:hover{transform:translateY(-4px);border-color:#e5b94e}
-.emoji{font-size:55px;margin:10px}
-button{background:linear-gradient(120deg,#f9dc83,#c18b24);color:#201707;border:0;border-radius:9px;padding:12px 20px;font-weight:bold;cursor:pointer;margin:6px}
-button:active{transform:scale(.97)}
-input{padding:12px;border-radius:8px;border:1px solid #a88b4b;background:#101522;color:white;margin:8px;width:90%;max-width:240px}
-#auth,#gameScreen{display:none}
-#lobby{display:none}
-#result{color:#ffda75;font-size:18px;min-height:30px}
-.reels{font-size:42px;letter-spacing:7px;background:#080b14;padding:20px;border-radius:12px;margin:18px}
-.wheel{font-size:90px;display:inline-block;transition:transform 2s}
-.small{color:#aeb9cb;font-size:12px;text-align:center;margin:28px 0}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:radial-gradient(circle at top,#44206d,#100b20 70%);
+ color:white;text-align:center;min-height:100vh;
+}
+header{
+ padding:22px 10px;
+ background:linear-gradient(90deg,#281044,#6b279b,#281044);
+ border-bottom:2px solid gold;
+}
+header h1{margin:0;color:#ffd65a;font-size:30px;
+ text-shadow:0 0 15px #ffb700}
+header p{margin:7px 0 0;color:#e5d7ff}
+.balance{
+ display:inline-block;margin:22px auto 5px;
+ padding:12px 25px;border:1px solid gold;
+ border-radius:30px;background:#241335;
+ color:#ffd65a;font-weight:bold;font-size:19px;
+ box-shadow:0 0 15px #a45bff;
+}
+h2{color:#ffdc70;margin:22px 0}
+.wheel-area{
+ position:relative;width:min(330px,85vw);
+ aspect-ratio:1;margin:25px auto;
+}
+.pointer{
+ position:absolute;top:-9px;left:50%;
+ transform:translateX(-50%);
+ z-index:5;width:0;height:0;
+ border-left:18px solid transparent;
+ border-right:18px solid transparent;
+ border-top:38px solid #ffe15b;
+ filter:drop-shadow(0 3px 5px black);
+}
+.wheel{
+ width:100%;height:100%;border-radius:50%;
+ border:10px solid #ffd65a;
+ box-shadow:0 0 0 5px #713b9d,0 0 30px #e4aaff;
+ background:conic-gradient(
+ #ff3d70 0deg 45deg,
+ #7b35d1 45deg 90deg,
+ #00b8a9 90deg 135deg,
+ #f39c12 135deg 180deg,
+ #e84393 180deg 225deg,
+ #3742fa 225deg 270deg,
+ #20bf6b 270deg 315deg,
+ #9b59b6 315deg 360deg
+ );
+ position:relative;
+ transition:transform 5s cubic-bezier(.12,.75,.15,1);
+ overflow:hidden;
+}
+.wheel span{
+ position:absolute;left:50%;top:50%;
+ width:75px;margin-left:-37px;margin-top:-12px;
+ font-size:18px;font-weight:bold;color:white;
+ text-shadow:1px 2px 3px black;
+ transform:rotate(var(--a)) translateY(-112px);
+}
+.center{
+ position:absolute;top:50%;left:50%;
+ transform:translate(-50%,-50%);
+ width:62px;height:62px;border-radius:50%;
+ background:linear-gradient(#fff3a0,#d79a18);
+ border:5px solid white;
+ box-shadow:0 0 15px gold;
+ z-index:2;
+}
+button{
+ border:0;border-radius:35px;
+ padding:16px 48px;font-size:20px;
+ font-weight:bold;color:#32104d;
+ background:linear-gradient(135deg,#fff29a,#ffb900);
+ box-shadow:0 5px 0 #9a5c00,0 0 22px #ffc400;
+ cursor:pointer;
+}
+button:active{transform:translateY(3px)}
+button:disabled{opacity:.6;cursor:not-allowed}
+#result{
+ margin:25px auto;padding:18px;
+ width:85%;max-width:350px;
+ border:1px solid gold;border-radius:15px;
+ background:#241335;font-size:20px;
+ color:#ffe16b;min-height:60px;
+}
+footer{color:#ad9cbd;font-size:12px;padding:25px}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">👑 DESTINY CLUB</div>
-<div class="wallet">🪙 <span id="balance">1000</span> COINS</div>
+<h1>✨ DESTINY CLUB ✨</h1>
+<p>YOUR LUCK • YOUR DESTINY</p>
 </header>
 
-<main>
-<section class="hero">
-<h1>WELCOME TO DESTINY CLUB</h1>
-<p>Play your favourite games. Enjoy every moment!</p>
-<p style="color:#ffdc76">⭐ Six Games • Virtual Coins • Fun Zone</p>
-</section>
+<div class="balance">🪙 COINS: <span id="coins">1000</span></div>
 
-<section id="auth" class="card">
-<h2>Member Login</h2>
-<input id="user" placeholder="Username">
-<input id="pass" type="password" placeholder="Password">
-<br>
-<button onclick="signup()">CREATE ACCOUNT</button>
-<button onclick="login()">LOGIN</button>
-<p id="authMsg"></p>
-</section>
+<h2>🎡 LUCKY SPIN 🎡</h2>
 
-<section id="lobby">
-<h2>🎮 GAME LOBBY</h2>
-<p>Welcome, <span id="welcome"></span>!</p>
-<div class="games">
-<div class="card"><div class="emoji">🎰</div><h2>Slot Fun</h2><p>Match the symbols!</p><button onclick="openGame('slot')">PLAY NOW</button></div>
-<div class="card"><div class="emoji">🎡</div><h2>Lucky Spin</h2><p>Spin the lucky wheel!</p><button onclick="openGame('spin')">PLAY NOW</button></div>
-<div class="card"><div class="emoji">🎲</div><h2>Dice Challenge</h2><p>Guess the dice number.</p><button onclick="openGame('dice')">PLAY NOW</button></div>
-<div class="card"><div class="emoji">🔢</div><h2>Lucky Number</h2><p>Find the secret number.</p><button onclick="openGame('number')">PLAY NOW</button></div>
-<div class="card"><div class="emoji">🎯</div><h2>Target Hit</h2><p>Hit the right target.</p><button onclick="openGame('target')">PLAY NOW</button></div>
-<div class="card"><div class="emoji">🃏</div><h2>Card Match</h2><p>Pick a lucky card.</p><button onclick="openGame('card')">PLAY NOW</button></div>
+<div class="wheel-area">
+<div class="pointer"></div>
+<div class="wheel" id="wheel">
+<span style="--a:22.5deg">100</span>
+<span style="--a:67.5deg">200</span>
+<span style="--a:112.5deg">50</span>
+<span style="--a:157.5deg">500</span>
+<span style="--a:202.5deg">100</span>
+<span style="--a:247.5deg">300</span>
+<span style="--a:292.5deg">50</span>
+<span style="--a:337.5deg">1000</span>
 </div>
-<button onclick="logout()">LOG OUT</button>
-</section>
+<div class="center"></div>
+</div>
 
-<section id="gameScreen" class="card">
-<h2 id="gameTitle">GAME</h2>
-<div id="gameContent"></div>
-<p id="result"></p>
-<button onclick="back()">⬅ BACK TO LOBBY</button>
-</section>
+<button id="spinBtn" onclick="spin()">SPIN NOW 🎯</button>
 
-<p class="small">DESTINY CLUB DEMO • All coins are virtual, have no cash value and cannot be withdrawn.</p>
-</main>
+<div id="result">✨ Ready to test your luck?</div>
+
+<footer>DESTINY CLUB • FUN GAME • VIRTUAL COINS ONLY</footer>
 
 <script>
-let active=localStorage.getItem("dc_user");
 let coins=1000;
-const $=id=>document.getElementById(id);
-function users(){return JSON.parse(localStorage.getItem("dc_users")||"{}")}
-function saveUsers(u){localStorage.setItem("dc_users",JSON.stringify(u))}
-function update(){
- $("balance").textContent=coins;
- let u=users();
- if(active&&u[active]){u[active].coins=coins;saveUsers(u)}
-}
-function signup(){
- let n=$("user").value.trim(),p=$("pass").value,u=users();
- if(!n||!p){$("authMsg").textContent="Enter username and password";return}
- if(u[n]){$("authMsg").textContent="Username already exists";return}
- u[n]={password:p,coins:1000};saveUsers(u);
- $("authMsg").textContent="Account created. Now login!";
-}
-function login(){
- let n=$("user").value.trim(),p=$("pass").value,u=users();
- if(!u[n]||u[n].password!==p){$("authMsg").textContent="Incorrect login details";return}
- active=n;coins=u[n].coins??1000;localStorage.setItem("dc_user",n);showLobby();
-}
-function showLobby(){
- $("auth").style.display="none";$("gameScreen").style.display="none";
- $("lobby").style.display="block";$("welcome").textContent=active;update();
-}
-function logout(){
- active=null;localStorage.removeItem("dc_user");
- $("lobby").style.display="none";$("gameScreen").style.display="none";$("auth").style.display="block";
-}
-function back(){$("gameScreen").style.display="none";$("lobby").style.display="block"}
-function openGame(g){
- $("lobby").style.display="none";$("gameScreen").style.display="block";
- $("result").textContent="";
- let names={slot:"🎰 SLOT FUN",spin:"🎡 LUCKY SPIN",dice:"🎲 DICE CHALLENGE",number:"🔢 LUCKY NUMBER",target:"🎯 TARGET HIT",card:"🃏 CARD MATCH"};
- $("gameTitle").textContent=names[g];
- let html="";
- if(g==="slot")html='<div class="reels" id="reels">🍒 ⭐ 🍋</div><button onclick="slot()">SPIN</button>';
- if(g==="spin")html='<div class="wheel" id="wheel">🎡</div><br><button onclick="spin()">SPIN WHEEL</button>';
- if(g==="dice")html='<p>Choose a number from 1 to 6</p><input id="guess" type="number" min="1" max="6"><br><button onclick="dice()">ROLL DICE</button>';
- if(g==="number")html='<p>Choose a number from 1 to 5</p><input id="guess" type="number" min="1" max="5"><br><button onclick="numberGame()">TRY LUCK</button>';
- if(g==="target")html='<p>Choose target 1, 2 or 3</p><input id="guess" type="number" min="1" max="3"><br><button onclick="target()">HIT TARGET</button>';
- if(g==="card")html='<p>Pick one of three mystery cards</p><button onclick="card(0)">🂠 CARD 1</button><button onclick="card(1)">🂠 CARD 2</button><button onclick="card(2)">🂠 CARD 3</button>';
- $("gameContent").innerHTML=html;
-}
-function charge(){
- if(coins<10){$("result").textContent="Not enough coins!";return false}
- coins-=10;update();return true;
-}
-function prize(n,msg){
- coins+=n;update();
- $("result").textContent=msg+" | Won "+n+" coins | Balance "+coins;
-}
-function slot(){
- if(!charge())return;
- let symbols=["🍒","⭐","🍋","💎","7️⃣"];
- let a=Array.from({length:3},()=>symbols[Math.floor(Math.random()*symbols.length)]);
- $("reels").textContent=a.join(" ");
- let win=a.every(x=>x===a[0])?50:(a[0]===a[1]||a[1]===a[2]?20:0);
- prize(win,win?"🎉 Great match!":"Try again!");
-}
+let spinning=false;
+let rotation=0;
+
+const prizes=[100,200,50,500,100,300,50,1000];
+
 function spin(){
- if(!charge())return;
- let w=$("wheel");w.style.transform="rotate(1080deg)";
- setTimeout(()=>{w.style.transform="rotate(0deg)";let n=[0,10,20,30,50][Math.floor(Math.random()*5)];prize(n,n?"🎉 Lucky spin!":"No prize this time.");},2000);
+ if(spinning)return;
+
+ spinning=true;
+ const btn=document.getElementById("spinBtn");
+ const result=document.getElementById("result");
+ const wheel=document.getElementById("wheel");
+
+ btn.disabled=true;
+ result.innerHTML="🎡 GOOD LUCK! SPINNING...";
+
+ const winner=Math.floor(Math.random()*prizes.length);
+ const angle=360-(winner*45+22.5);
+
+ rotation+=360*6+angle;
+ wheel.style.transform=`rotate(${rotation}deg)`;
+
+ setTimeout(()=>{
+  const prize=prizes[winner];
+  coins+=prize;
+  document.getElementById("coins").textContent=coins;
+  result.innerHTML=`🎉 CONGRATULATIONS!<br><br>YOU WON 🪙 ${prize} COINS!`;
+  btn.disabled=false;
+  spinning=false;
+ },5100);
 }
-function valid(max){
- let v=Number($("guess").value);
- if(!Number.isInteger(v)||v<1||v>max){$("result").textContent="Enter a number from 1 to "+max;return null}
- return v;
-}
-function dice(){
- let v=valid(6);if(v===null||!charge())return;
- let n=1+Math.floor(Math.random()*6);prize(v===n?50:0,"Dice rolled "+n+(v===n?" Correct!":" Try again."));
-}
-function numberGame(){
- let v=valid(5);if(v===null||!charge())return;
- let n=1+Math.floor(Math.random()*5);prize(v===n?40:0,"Lucky number "+n+(v===n?" Correct!":" Try again."));
-}
-function target(){
- let v=valid(3);if(v===null||!charge())return;
- let n=1+Math.floor(Math.random()*3);prize(v===n?30:0,"Target "+n+(v===n?" Hit!":" Miss!"));
-}
-function card(i){
- if(!charge())return;
- let win=Math.floor(Math.random()*3)===i;
- prize(win?20:0,win?"🟥 Red card! You win!":"⬛ Black card. Try again!");
-}
-(function init(){
- let u=users();
- if(active&&u[active]){coins=u[active].coins??1000;showLobby()}
- else{active=null;$("auth").style.display="block"}
-})();
 </script>
+
 </body>
 </html>
